@@ -1,3 +1,4 @@
 outputs/** filter=lfs diff=lfs merge=lfs -text
 /*.ipynb filter=lfs diff=lfs merge=lfs -text
 Training/Model[[:space:]]Variants/Recurrent[[:space:]]Neural[[:space:]]Networks/**/*.ipynb filter=lfs diff=lfs merge=lfs -text
+Training/Model[[:space:]]Variants/Long[[:space:]]Short[[:space:]]Term[[:space:]]Memory/**/*.ipynb filter=lfs diff=lfs merge=lfs -text
