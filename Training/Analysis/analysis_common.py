@@ -4,9 +4,12 @@ Paths and provenance, non-destructive outputs and execution status, recording id
 statistics (thin wrappers over SciPy, scikit-learn and statsmodels) and the original audio pipeline.
 Nothing here modifies manifests, caches or models.
 """
+<<<<<<< Updated upstream
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 import project_paths
+=======
+>>>>>>> Stashed changes
 import hashlib
 import importlib
 import json
@@ -41,7 +44,14 @@ class DependencyError(RuntimeError):
 
 # --------------------------------------------------------------------------- paths, provenance and validation
 def project_root():
+<<<<<<< Updated upstream
     return project_paths.project_root()
+=======
+    if os.environ.get('INTRO_AI_PROJECT_ROOT'):
+        return Path(os.environ['INTRO_AI_PROJECT_ROOT']).expanduser().resolve()
+    here = Path.cwd().resolve()
+    return next((c for c in [here, *here.parents] if (c / 'outputs').is_dir()), COLAB_PROJECT_ROOT)
+>>>>>>> Stashed changes
 
 
 def sha256(path, chunk=1 << 20):
@@ -111,7 +121,12 @@ def jsonable(value):
 
 
 def first_existing(*candidates):
+<<<<<<< Updated upstream
     return project_paths.unique_existing(candidates)
+=======
+    paths = [Path(c) for c in candidates if c]
+    return next((p for p in paths if p.exists()), paths[-1])
+>>>>>>> Stashed changes
 
 
 class Analysis:
@@ -121,14 +136,23 @@ class Analysis:
         self.key, self.notebook = key, notebook
         self.root = project_root()
         self.outputs = self.root / 'outputs'
+<<<<<<< Updated upstream
         self.analysis = project_paths.analysis_output(self.root)
+=======
+        self.analysis = Path(os.environ.get('INTRO_AI_ANALYSIS_OUTPUT_ROOT', self.outputs / 'analysis'))
+>>>>>>> Stashed changes
         self.out = self.analysis / key
         self.dirs = {d: self.out / d for d in ('tables', 'figures', 'metrics', 'config', 'logs', 'checkpoints')}
         for directory in self.dirs.values():
             directory.mkdir(parents=True, exist_ok=True)
         data = self.root / 'Data'
+<<<<<<< Updated upstream
         self.audio_roots = {0: project_paths.audio_root('MLAAD_BONA_FIDE_AUDIO_DIR'),
                             1: project_paths.audio_root('MLAAD_SYNTHETIC_AUDIO_DIR')}
+=======
+        self.audio_roots = {0: first_existing(os.environ.get('MLAAD_BONA_FIDE_AUDIO_DIR'), data / 'bona_fide', data / 'genuine_audio'),
+                            1: first_existing(os.environ.get('MLAAD_SYNTHETIC_AUDIO_DIR'), data / 'MLAAD_10pct', data / 'MLAAD_10pct' / 'fake')}
+>>>>>>> Stashed changes
         self.started = datetime.now(timezone.utc)
         self.stamp = self.started.strftime('%Y%m%dT%H%M%SZ')
         self.commit = git_commit(self.root)
